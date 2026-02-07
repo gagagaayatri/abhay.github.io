@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>💖</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff5f9e, #ffc3d1);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .box {
+        background: rgba(255,255,255,0.95);
+        padding: 45px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+        z-index: 10;
+        max-width: 90%;
+    }
+
+    h1 {
+        color: #ff2f68;
+        font-size: 2.4rem;
+        margin-bottom: 12px;
+    }
+
+    p {
+        font-size: 1.3rem;
+        color: #444;
+    }
+
+    button {
+        margin-top: 28px;
+        padding: 14px 36px;
+        font-size: 17px;
+        border: none;
+        border-radius: 30px;
+        background: #ff2f68;
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(255,47,104,0.4);
+    }
+
+    button:hover {
+        background: #e6004c;
+    }
+
+    /* Hearts */
+    .heart {
+        position: absolute;
+        font-size: 22px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.9;
+    }
+
+    @keyframes floatUp {
+        from {
+            transform: translateY(100vh) scale(1);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-10vh) scale(1.6);
+            opacity: 0;
+        }
+    }
+
+    /* Balloons */
+    .balloon {
+        position: absolute;
+        width: 40px;
+        height: 55px;
+        border-radius: 50% 50% 45% 45%;
+        animation: rise 8s linear forwards;
+    }
+
+    .balloon::after {
+        content: '';
+        position: absolute;
+        width: 2px;
+        height: 30px;
+        background: #666;
+        left: 50%;
+        top: 55px;
+    }
+
+    @keyframes rise {
+        from {
+            bottom: -80px;
+            opacity: 1;
+        }
+        to {
+            bottom: 110vh;
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>I love you Pugnacious ❤️</h1>
+    <p>Will u be my forever Valentine?? 💕</p>
+    <button onclick="alert('You just made my heart yours 💖')">
+        Yes 💘
+    </button>
+</div>
+
+<script>
+    // Floating hearts
+    setInterval(() => {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 7000);
+    }, 250);
+
+    // Rising & popping balloons
+    setInterval(() => {
+        const balloon = document.createElement('div');
+        balloon.className = 'balloon';
+        balloon.style.left = Math.random() * 100 + 'vw';
+        balloon.style.background =
+            ['#ff4d6d', '#ff85a2', '#ffc2d1'][Math.floor(Math.random() * 3)];
+        document.body.appendChild(balloon);
+
+        setTimeout(() => {
+            balloon.style.transition = 'transform 0.2s, opacity 0.2s';
+            balloon.style.transform = 'scale(1.5)';
+            balloon.style.opacity = '0';
+            setTimeout(() => balloon.remove(), 200);
+        }, 4000 + Math.random() * 2000);
+    }, 900);
+</script>
+
+</body>
+</html>
